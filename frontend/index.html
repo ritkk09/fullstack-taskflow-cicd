@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Kanban Task Manager</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>TaskFlow</h1>
+      <span class="badge">FastAPI + SQLite</span>
+    </div>
+    <div class="filters">
+      <select id="priorityFilter" aria-label="Filter by Priority">
+        <option value="">All Priorities</option>
+        <option value="High">High Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="Low">Low Priority</option>
+      </select>
+      <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="create-panel">
+      <h2>Create Task</h2>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="titleInput" placeholder="Task title (e.g., Configure CI/CD pipeline)" required maxlength="120" />
+        <input type="text" id="descInput" placeholder="Short description..." maxlength="500" />
+        <input type="text" id="assigneeInput" placeholder="Assignee (e.g., Alice)" maxlength="80" />
+        <select id="priorityInput">
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="statusInput">
+          <option value="To Do">To Do</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Done">Done</option>
+        </select>
+        <button type="submit" class="btn btn-primary">+ Add Task</button>
+      </form>
+    </section>
+
+    <section class="kanban-board">
+      <div class="column" data-status="To Do">
+        <div class="column-header">
+          <h3>To Do</h3>
+          <span class="count" id="count-todo">0</span>
+        </div>
+        <div class="task-list" id="list-todo"></div>
+      </div>
+
+      <div class="column" data-status="In Progress">
+        <div class="column-header">
+          <h3>In Progress</h3>
+          <span class="count" id="count-progress">0</span>
+        </div>
+        <div class="task-list" id="list-progress"></div>
+      </div>
+
+      <div class="column" data-status="Done">
+        <div class="column-header">
+          <h3>Done</h3>
+          <span class="count" id="count-done">0</span>
+        </div>
+        <div class="task-list" id="list-done"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

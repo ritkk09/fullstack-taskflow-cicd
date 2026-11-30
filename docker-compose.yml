@@ -1,0 +1,16 @@
+services:
+  taskflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: taskflow-app
+    ports:
+      - "8000:8000"
+    environment:
+      - TASKS_DB_PATH=/app/data/tasks.db
+    volumes:
+      - taskflow_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  taskflow_data:
